@@ -26,4 +26,5 @@ The project emphasizes modern web practices: HTML for structure, CSS for basic s
 
 **No Dependencies:**    Pure vanilla setup; no external libraries like React or jQuery to keep it lightweight.
 
-##  Live Demo (Vercel):    
+##  Live Demo (Vercel):   
+https://keto-beta.vercel.app/ 
