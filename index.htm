@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>KETO</title>
+        <link href="./dist/output.css" rel="stylesheet">
+        <link rel="icon" href="favicon.ico">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="style/reset.css">
+        <link rel="stylesheet" href="style/font/font.css">
+        <link rel="stylesheet" href="style/style.css">
+    </head>
+    <body>
+        <header>
+            <div class="w-full xl:w-[1200px] m-auto relative">
+                <nav class="flex flex-row p-5 items-center justify-between relative z-[110] bg-white md:bg-transparent">
+                    <a href="#"><img src="/materials/photos/logo.png" alt="logo"></a>
+
+                    <ul class="hidden md:flex flex-row gap-5 font-semibold">
+                        <li><a href="#" class="hover:text-[#ff0909] hover:pb-[2.1em] hover:border-b-4 hover:border-[#ff0909] transition ease-linear">HOME</a></li>
+                        <li><a href="#" class="hover:text-[#ff0909] hover:pb-[2.1em] hover:border-b-4 hover:border-[#ff0909] transition ease-linear">ABOUT</a></li>
+                        <li><a href="#" class="hover:text-[#ff0909] hover:pb-[2.1em] hover:border-b-4 hover:border-[#ff0909] transition ease-linear">OUR ROOMS</a></li>
+                        <li><a href="#" class="hover:text-[#ff0909] hover:pb-[2.1em] hover:border-b-4 hover:border-[#ff0909] transition ease-linear">GALLERY</a></li>
+                        <li><a href="#" class="hover:text-[#ff0909] hover:pb-[2.1em] hover:border-b-4 hover:border-[#ff0909] transition ease-linear">BLOG</a></li>
+                        <li><a href="#" class="hover:text-[#ff0909] hover:pb-[2.1em] hover:border-b-4 hover:border-[#ff0909] transition ease-linear">CONTACT US</a></li>
+                    </ul>
+
+                    <button id="burger-btn" class="md:hidden focus:outline-none">
+                        <i class="fa-solid fa-bars text-[1.8em] text-[#ff0909]"></i>
+                    </button>
+
+                    <div id="mobile-menu" 
+                        class="absolute top-full left-0 w-full z-[100]
+                                flex flex-col backdrop-blur-lg text-white py-8 shadow-xl border-t-2 border-[#ff0909] 
+                                opacity-0 translate-y-[-20px] pointer-events-none transition-all duration-300 ease-out">
+                        <ul class="flex flex-col gap-3 text-lg font-semibold text-start uppercase ml-20">
+                            <li>
+                                <a href="#" class="inline-block hover:text-[#ff0909] hover:border-b-2 hover:border-[#ff0909] w-[90%] transition ease-linear">
+                                    HOME
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="inline-block hover:text-[#ff0909] hover:border-b-2 hover:border-[#ff0909] w-[90%] transition ease-linear">
+                                    ABOUT
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="inline-block hover:text-[#ff0909] hover:border-b-2 hover:border-[#ff0909] w-[90%] transition ease-linear">
+                                    OUR ROOMS
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="inline-block hover:text-[#ff0909] hover:border-b-2 hover:border-[#ff0909] w-[90%] transition ease-linear">
+                                    GALLERY
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="inline-block hover:text-[#ff0909] hover:border-b-2 hover:border-[#ff0909] w-[90%] transition ease-linear">
+                                    BLOG
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="inline-block hover:text-[#ff0909] hover:border-b-2 hover:border-[#ff0909] w-[90%] transition ease-linear">
+                                    CONTACT US
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const burgerBtn = document.getElementById('burger-btn');
+                        const mobileMenu = document.getElementById('mobile-menu');
+
+                        const toggleMenu = () => {
+                            const isOpen = !mobileMenu.classList.contains('opacity-0');
+
+                            if (!isOpen) {
+                                mobileMenu.classList.remove('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+                                mobileMenu.classList.add('opacity-100', 'translate-y-0');
+                            } else {
+                                mobileMenu.classList.add('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+                                mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                            }
+                        };
+
+                        burgerBtn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            toggleMenu();
+                        });
+
+                        document.addEventListener('click', (e) => {
+                            if (!mobileMenu.contains(e.target) && !burgerBtn.contains(e.target)) {
+                                mobileMenu.classList.add('opacity-0', 'translate-y-[-20px]', 'pointer-events-none');
+                                mobileMenu.classList.remove('opacity-100', 'translate-y-0');
+                            }
+                        });
+                    });
+                </script>
+            </div>
+            <div id="hs-carousel" class="relative" data-hs-carousel='{"loadingClasses":"opacity-0","dotsItemClasses":"hs-carousel-active:bg-primary-active hs-carousel-active:border-primary-active size-3 border border-line-4 rounded-full cursor-pointer","isAutoPlay":true,"isInfiniteLoop":true}'>
+                <div class="hs-carousel relative w-full min-h-[600px] overflow-hidden">
+                    <div class="hs-carousel-body flex flex-nowrap absolute inset-0 transition-transform duration-700 opacity-0">
+                        <div class="hs-carousel-slide w-full shrink-0">
+                            <div class="flex h-full w-full bg-surface">
+                            <img src="materials/photos/banner1.jpg.jpeg"
+                                class="w-full h-full object-cover" alt="">
+                            </div>
+                        </div>
+                        <div class="hs-carousel-slide w-full shrink-0">
+                            <div class="flex h-full w-full bg-surface-1">
+                            <img src="materials/photos/banner2.jpg.jpeg"
+                                class="w-full h-full object-cover" alt="">
+                            </div>
+                        </div>
+                        <div class="hs-carousel-slide w-full shrink-0">
+                            <div class="flex h-full w-full bg-surface-2">
+                            <img src="materials/photos/banner3.jpg.jpeg"
+                                class="w-full h-full object-cover" alt="">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute w-full xl:w-[1200px] m-auto inset-0 flex items-center justify-center md:justify-start md:pl-10 z-10 2xl:justify-center">
+                        <div class="flex flex-col gap-8 border-l-[6px] border-solid border-[#ff0909] text-white max-w-[500px] max-h-[400px] transition bg-black/75 backdrop-blur-sm p-8">
+                            <p class="text-center capitalize text-[1.5em] mx-10 2xl:mx-20 font-semibold">BOOK A ROOM ONLINE</p>
+                            <div>
+                                <p class="font-semibold text-[1.2em] mb-2">Arrival</p>
+                                <input type="text" class="input w-full bg-transparent border border-solid border-white focus:outline-none p-2" placeholder="YYYY-MM-DD" id="flatpickr-date"/>                            
+                            </div>
+                            <div>
+                                <p class="font-semibold text-[1.2em] mb-2">Departure</p>
+                                <input type="text" class="input w-full bg-transparent border border-solid border-white focus:outline-none p-2" placeholder="YYYY-MM-DD" id="flatpickr-date"/>                            
+                            </div>
+                            <a href="#" class="rounded-[3em] bg-[#ff0909] py-2 px-8 font-semibold self-center">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main>
+            <div id="about-us">
+                <div class="w-full xl:w-[1200px] m-auto flex flex-col px-4 py-20 md:flex-row gap-5">
+                    <div class="flex flex-col gap-5 md:w-[40%]">
+                        <p class="font-bold text-[2em]"><span class="text-[#ff0909]">/</span>ABOUT US</p>
+                        <p class="text-[1.2em] text-[#737373]">The passage experienced a surge in popularity during the 1960s when Letraset used it on their dry-transfer sheets, and again during the 90s as desktop publishers bundled the text with their software. Today it's seen all around the web; on templates, websites, and stock designs. Use our generator to get your own, or read on for the authoritative history of lorem ipsum.</p>
+                        <a href="#" class="text-white text-[1.2em] font-semibold self-start bg-black rounded-[2em] px-4 py-2">Read More</a>
+                    </div>
+                    <div class="w-full md:w-[60%] overflow-hidden"> 
+                        <img src="materials/photos/about.png" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                    </div>
+                </div>
+            </div>
+            <div id="our-rooms" class="bg-[#f4f5f7]">
+                <div class="w-full xl:w-[1200px] m-auto flex flex-col px-4 py-20 gap-5">
+                    <p class="font-bold text-[2em] text-center"><span class="text-[#ff0909]">/</span>OUR ROOMS<span class="text-[#ff0909]">/</span></p>
+                    <p class="text-center text-[1.2em] font-semibold text-[#414141] mb-5">Lorem Ipsum available, but the majority have suffered</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/room1.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-center font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/room2.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-center font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/room3.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-center font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/room4.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-center font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/room5.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-center font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/room6.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div>
+                                <p class="text-center font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-center font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="gallery">
+                <div class="w-full xl:w-[1200px] m-auto flex flex-col px-4 pt-10 pb-20 gap-5">
+                    <p class="font-bold text-[2em] text-center mb-5"><span class="text-[#ff0909]">/</span>GALLERY<span class="text-[#ff0909]">/</span></p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery1.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery2.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery3.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery4.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery5.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery6.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery7.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                        <div class="w-full overflow-hidden"> 
+                            <img src="materials/photos/gallery8.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="blog" class="bg-[url('/materials/photos/blog_bg.jpg.jpeg')] bg-center bg-cover bg-no-repeat">
+                <div class="w-full xl:w-[1200px] m-auto px-5 py-20">
+                    <p class="font-bold text-white text-[2em] text-center"><span class="text-[#ff0909]">/</span>BLOG<span class="text-[#ff0909]">/</span></p>
+                    <p class="text-center text-[1.2em] font-semibold text-white mb-10">Lorem Ipsum available, but the majority have suffered</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/blog1.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div class="px-6">
+                                <p class="font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-[#ff0909] font-bold text-[1.1em] mb-1">The standard chunk</p>
+                                <p class="font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generatorsIf you are</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/blog2.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div class="px-6">
+                                <p class="font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-[#ff0909] font-bold text-[1.1em] mb-1">The standard chunk</p>
+                                <p class="font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generatorsIf you are</p>
+                            </div>
+                        </div>
+                        <div class="bg-white pb-10 hover:shadow-[0_0_20px_rgba(255,9,9,0.35)] transition-shadow duration-300 rounded-sm">
+                            <div class="w-full overflow-hidden"> 
+                                <img src="materials/photos/blog3.jpg.jpeg" class="w-full h-full object-cover transition-transform duration-500 hover:scale-125"/>
+                            </div>
+                            <div class="px-6">
+                                <p class="font-semibold text-[1.5em] mt-5 mb-1">Bed Room</p>
+                                <p class="text-[#ff0909] font-bold text-[1.1em] mb-1">The standard chunk</p>
+                                <p class="font-semibold text-[#5a5a5a]">If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. All the Lorem Ipsum generatorsIf you are</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="contact-us">
+                <div class="w-full xl:w-[1200px] m-auto px-5 py-20 gap-5">
+                    <p class="font-bold text-[2em] text-center mb-10"><span class="text-[#ff0909]">/</span>CONTACT US<span class="text-[#ff0909]">/</span></p>
+                    <div class="flex flex-col md:flex-row items-center md:items-start justify-center gap-8">
+                        <form action="#" class="flex flex-col items-start w-full md:w-[50%] space-y-4">
+                            <input type="text" placeholder="Name" class="p-1 rounded-sm text-black border w-full">
+                            <input type="email" placeholder="Email" class="p-1 rounded-sm text-black border w-full">
+                            <input type="tel" placeholder="Phone Number" class="p-1 rounded-sm text-black border w-full">
+                            <textarea
+                            placeholder="Message"
+                            class="p-2 rounded-sm text-black  border w-full h-32 md:h-[300px] resize-none"
+                            ></textarea>                        
+                        </form> 
+                        <iframe class="w-full md:w-[50%] h-[450px]" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5008.299172736295!2d17.03718689484977!3d51.12414878683858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x470fe9c389555555%3A0xf35243d3dafedd2e!2zUGFyayBTxYJvd2lhxYRza2k!5e0!3m2!1sru!2saz!4v1769959620331!5m2!1sru!2saz" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <div class="bg-[#0f1521]">
+                <div class="w-full xl:w-[1200px] m-auto text-white py-10 px-5 flex flex-col gap-5 md:flex-row md:justify-around">
+                    <div class="flex flex-col gap-2">
+                        <p class="text-[1.5em] font-bold !border-b-2 border-solid w-[5.5em] !border-[#ff0909]">Contact Us</p>
+                        <ul class="flex flex-col gap-2">
+                            <li class="font-semibold"><i class="fas fa-map-marker-alt"></i> Address</li>
+                            <li class="font-semibold"><i class="fa-solid fa-phone"></i> +123456789</li>
+                            <li class="font-semibold"><i class="fa-solid fa-envelope"></i> demo@gmail.com</li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <p class="text-[1.5em] font-bold !border-b-2 border-solid w-[5em] !border-[#ff0909]">Menu Link</p>
+                        <ul class="flex flex-col gap-1">
+                            <li><a href="#" class="hover:text-[#ff0909] font-semibold">Home</a></li>
+                            <li><a href="#" class="hover:text-[#ff0909] font-semibold">About</a></li>
+                            <li><a href="#" class="hover:text-[#ff0909] font-semibold">Our Rooms</a></li>
+                            <li><a href="#" class="hover:text-[#ff0909] font-semibold">Gallery</a></li>
+                            <li><a href="#" class="hover:text-[#ff0909] font-semibold">Blog</a></li>
+                            <li><a href="#" class="hover:text-[#ff0909] font-semibold">Contact Us</a></li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <p class="text-[1.5em] font-bold !border-b-2 border-solid w-[5.8em] !border-[#ff0909]">News Letter</p>
+                        <input type="text" placeholder="Enter your email" class="p-1 rounded-sm text-black">
+                        <a href="#" class="rounded-sm bg-[#ff0909] py-2 px-3 font-semibold self-start">SUBSCRIBE</a>
+                        <ul class="flex flex-row">
+                            <li><a href=""><i class="fa-brands fa-facebook text-[1.5em]"></i></a></li>
+                            <li><a href=""><i class="fa-brands fa-linkedin text-[1.5em]"></i></a></li>
+                            <li><a href=""><i class="fa-brands fa-youtube text-[1.5em]"></i></a></li>
+                            <li><a href=""><i class="fa-brands fa-telegram text-[1.5em]"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full xl:w-[1200px] m-auto bg-white p-5">
+                <p class="text-center">© 2019 All Rights Reserved. Design by Free Html Templates</p>
+                <p class="text-center">Reconstructed by <span class="text-[#ff0909] font-semibold">Emil Mardanov</span></p>
+            </div>
+        </footer>
+        <script type="module"> import preline from 'https://cdn.jsdelivr.net/npm/preline@4.0.1/+esm' </script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/js/all.min.js" integrity="sha512-6BTOlkauINO65nLhXhthZMtepgJSghyimIalb+crKRPhvhmsCdnIuGcVbR5/aQY2A+260iC1OPy1oCdB6pSSwQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="logic.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/flyonui@1.1.0/dist/js/flyonui.js"></script>
+        <script>
+            window.addEventListener('load', function () {
+                flatpickr('#flatpickr-date', {
+                    monthSelectorType: 'static'
+                })
+            })
+        </script>
+    </body>
+</html>
